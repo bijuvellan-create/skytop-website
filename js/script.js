@@ -17,19 +17,15 @@
   "use strict";
 
   /* ========================================================================
-     01. SOCIAL MEDIA CONFIGURATION
+     01. CONTACT LINK CONFIGURATION
      ------------------------------------------------------------------------
-     Replace these values with SKY TOP's official details.
-     - WhatsApp: country code + number, without +, spaces or dashes.
-       Example: "919876543210"
-     - Facebook / Instagram: the full profile URL.
-     Once real values are added, every social link on the page updates
-     automatically (navbar, contact, footer, floating button, etc.).
+     WhatsApp uses country code + number, without +, spaces or dashes.
+     Update this value if the SKY TOP number changes; every WhatsApp link
+     on the page (navbar, contact, footer, floating button, etc.) updates
+     automatically.
   ========================================================================= */
   var SOCIAL_LINKS = {
-    whatsapp: "https://wa.me/XXXXXXXXXXX", // TODO: replace XXXXXXXXXXX with the SKY TOP number
-    facebook: "",                          // TODO: add the SKY TOP Facebook page URL
-    instagram: ""                          // TODO: add the SKY TOP Instagram profile URL
+    whatsapp: "https://wa.me/919961029509"
   };
 
   document.querySelectorAll("[data-social]").forEach(function (link) {

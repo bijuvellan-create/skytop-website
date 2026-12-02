@@ -7,29 +7,54 @@
 
   <!-- ============================================================
        SEO
-       Update the canonical URL and social image URL once the domain
-       and the final hosting location are confirmed.
+       Canonical and social image URLs currently point to the Vercel
+       production domain. Update them if a custom domain is added.
   ============================================================ -->
   <title>SKY TOP | Fashion Stitching &amp; Garment Production for Ladies &amp; Gents</title>
-  <meta name="description" content="SKY TOP is a professional fashion stitching center offering precision garment stitching and production for ladies and gents — custom stitching, bulk orders, uniforms, alterations and quality finishing.">
-  <meta name="keywords" content="SKY TOP, fashion stitching, garment stitching, stitching center, ladies stitching, gents stitching, custom stitching, blouse stitching, kurti stitching, dress stitching, shirt stitching, trouser stitching, uniform stitching, bulk garment production, alterations, quality finishing">
+  <meta name="description" content="SKY TOP is a professional fashion stitching center in South Chalakudi offering precision garment stitching for ladies and gents — custom stitching, bulk orders, uniforms, alterations and quality finishing.">
+  <meta name="keywords" content="SKY TOP, fashion stitching, garment stitching, stitching center, South Chalakudi, ladies stitching, gents stitching, custom stitching, blouse stitching, kurti stitching, dress stitching, shirt stitching, trouser stitching, uniform stitching, bulk garment production, alterations, quality finishing">
   <meta name="author" content="SKY TOP">
   <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://skytop-website.vercel.app/">
 
   <!-- Open Graph / social sharing -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SKY TOP">
+  <meta property="og:url" content="https://skytop-website.vercel.app/">
   <meta property="og:title" content="SKY TOP — Precision Stitching. Professional Fashion.">
-  <meta property="og:description" content="Quality stitching and garment production solutions for Ladies and Gents. Explore SKY TOP's stitching services, facility and gallery.">
-  <meta property="og:image" content="images/skytop-factory.jpg">
+  <meta property="og:description" content="Quality stitching and garment production for Ladies and Gents in South Chalakudi. Explore SKY TOP's stitching services, facility and gallery.">
+  <meta property="og:image" content="https://skytop-website.vercel.app/images/skytop-factory.jpg">
   <meta property="og:image:alt" content="SKY TOP garment production floor with industrial sewing machines">
+  <meta property="og:image:width" content="736">
+  <meta property="og:image:height" content="552">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SKY TOP — Precision Stitching. Professional Fashion.">
-  <meta name="twitter:description" content="Quality stitching and garment production solutions for Ladies and Gents.">
-  <meta name="twitter:image" content="images/skytop-factory.jpg">
+  <meta name="twitter:description" content="Quality stitching and garment production for Ladies and Gents in South Chalakudi.">
+  <meta name="twitter:image" content="https://skytop-website.vercel.app/images/skytop-factory.jpg">
 
-  <!-- Favicon: simple SKY TOP stitch mark -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2314110e'/%3E%3Crect x='13' y='13' width='38' height='38' fill='none' stroke='%23c39a63'/%3E%3Cpath d='M23 41 41 23M30 48 48 30M16 34 34 16' stroke='%23c39a63' stroke-width='2'/%3E%3C/svg%3E">
+  <!-- Local business structured data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ClothingStore",
+      "@id": "https://skytop-website.vercel.app/#business",
+      "name": "SKY TOP Fashion Stitching Center",
+      "url": "https://skytop-website.vercel.app/",
+      "telephone": "+91-99610-29509",
+      "image": "https://skytop-website.vercel.app/images/skytop-factory.jpg",
+      "description": "Professional fashion stitching center for ladies and gents, offering custom stitching, bulk orders, uniforms, alterations and quality finishing.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Church Road, Opposite Chitalappilly Opticals",
+        "addressLocality": "South Chalakudi",
+        "addressRegion": "Kerala",
+        "addressCountry": "IN"
+      }
+    }
+  </script>
+
+  <!-- Favicon: SKY TOP logo -->
+  <link rel="icon" href="images/skytop-favicon.jpg" type="image/jpeg">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,11 +85,8 @@
       <div class="container">
 
         <a class="navbar-brand brand" href="#home" aria-label="SKY TOP — Fashion Stitching Center, back to home">
-          <span class="brand__mark" aria-hidden="true"><span></span><span></span><span></span></span>
-          <span class="brand__text">
-            <span class="brand__name">SKY TOP</span>
-            <span class="brand__tagline">Fashion Stitching Center</span>
-          </span>
+          <img class="brand__logo" src="images/skytop-logo-small.png" width="320" height="302"
+               alt="" fetchpriority="high">
         </a>
 
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#primaryNav"
@@ -86,17 +108,9 @@
 
           <div class="nav-actions">
             <div class="nav-socials" aria-label="SKY TOP social media">
-              <a href="https://wa.me/XXXXXXXXXXX" data-social="whatsapp" target="_blank" rel="noopener noreferrer"
+              <a href="https://wa.me/919961029509" data-social="whatsapp" target="_blank" rel="noopener noreferrer"
                  aria-label="Chat with SKY TOP on WhatsApp" title="WhatsApp">
                 <i class="bi bi-whatsapp" aria-hidden="true"></i>
-              </a>
-              <a href="#" data-social="facebook" target="_blank" rel="noopener noreferrer"
-                 aria-label="SKY TOP on Facebook" title="Facebook">
-                <i class="bi bi-facebook" aria-hidden="true"></i>
-              </a>
-              <a href="#" data-social="instagram" target="_blank" rel="noopener noreferrer"
-                 aria-label="SKY TOP on Instagram" title="Instagram">
-                <i class="bi bi-instagram" aria-hidden="true"></i>
               </a>
             </div>
             <a href="#contact" class="btn-sk btn-sk--nav">Get in Touch</a>
@@ -347,7 +361,7 @@
 
         <div class="services__cta" data-reveal>
           <p>Have a specific stitching requirement? <span>Let's talk about it.</span></p>
-          <a href="https://wa.me/XXXXXXXXXXX" data-social="whatsapp" target="_blank" rel="noopener noreferrer"
+          <a href="https://wa.me/919961029509" data-social="whatsapp" target="_blank" rel="noopener noreferrer"
              class="btn-sk btn-sk--outline-light">
             Chat on WhatsApp <i class="bi bi-whatsapp" aria-hidden="true"></i>
           </a>
@@ -371,7 +385,7 @@
                 From everyday essentials to occasion wear, our ladies stitching focuses on fit, comfort and a
                 clean finish — always stitched to your measurements.
               </p>
-              <a href="https://wa.me/XXXXXXXXXXX" data-social="whatsapp" target="_blank" rel="noopener noreferrer"
+              <a href="https://wa.me/919961029509" data-social="whatsapp" target="_blank" rel="noopener noreferrer"
                  class="btn-sk btn-sk--dark">
                 Enquire about ladies stitching <i class="bi bi-whatsapp" aria-hidden="true"></i>
               </a>
@@ -510,7 +524,7 @@
                 Sharply finished shirts, trousers and formal wear, stitched with careful measurements and
                 attention to the details that make a garment feel right.
               </p>
-              <a href="https://wa.me/XXXXXXXXXXX" data-social="whatsapp" target="_blank" rel="noopener noreferrer"
+              <a href="https://wa.me/919961029509" data-social="whatsapp" target="_blank" rel="noopener noreferrer"
                  class="btn-sk btn-sk--dark">
                 Enquire about gents stitching <i class="bi bi-whatsapp" aria-hidden="true"></i>
               </a>
@@ -886,51 +900,36 @@
                   <span class="contact-list__icon"><i class="bi bi-geo-alt" aria-hidden="true"></i></span>
                   <div>
                     <span class="contact-list__label">Address</span>
-                    <span class="contact-list__value placeholder-text">[ADD ADDRESS]</span>
+                    <span class="contact-list__value">South Chalakudi, Church Road,<br>Opposite Chitalappilly Opticals</span>
                   </div>
                 </li>
                 <li>
                   <span class="contact-list__icon"><i class="bi bi-telephone" aria-hidden="true"></i></span>
                   <div>
                     <span class="contact-list__label">Phone</span>
-                    <span class="contact-list__value placeholder-text">[ADD PHONE NUMBER]</span>
-                  </div>
-                </li>
-                <li>
-                  <span class="contact-list__icon"><i class="bi bi-envelope" aria-hidden="true"></i></span>
-                  <div>
-                    <span class="contact-list__label">Email</span>
-                    <span class="contact-list__value placeholder-text">[ADD EMAIL ADDRESS]</span>
+                    <a class="contact-list__value" href="tel:+919961029509">+91 99610 29509</a>
                   </div>
                 </li>
                 <li>
                   <span class="contact-list__icon"><i class="bi bi-clock" aria-hidden="true"></i></span>
                   <div>
                     <span class="contact-list__label">Business Hours</span>
-                    <span class="contact-list__value placeholder-text">[ADD BUSINESS HOURS]</span>
+                    <span class="contact-list__value">6:00 PM</span>
                   </div>
                 </li>
               </ul>
 
               <div class="contact-panel__socials">
-                <span class="contact-panel__socials-label">Find us online</span>
+                <span class="contact-panel__socials-label">Message us</span>
                 <div class="contact-socials">
-                  <a href="https://wa.me/XXXXXXXXXXX" data-social="whatsapp" target="_blank" rel="noopener noreferrer"
+                  <a href="https://wa.me/919961029509" data-social="whatsapp" target="_blank" rel="noopener noreferrer"
                      aria-label="Chat with SKY TOP on WhatsApp" title="WhatsApp">
                     <i class="bi bi-whatsapp" aria-hidden="true"></i>
-                  </a>
-                  <a href="#" data-social="facebook" target="_blank" rel="noopener noreferrer"
-                     aria-label="SKY TOP on Facebook" title="Facebook">
-                    <i class="bi bi-facebook" aria-hidden="true"></i>
-                  </a>
-                  <a href="#" data-social="instagram" target="_blank" rel="noopener noreferrer"
-                     aria-label="SKY TOP on Instagram" title="Instagram">
-                    <i class="bi bi-instagram" aria-hidden="true"></i>
                   </a>
                 </div>
               </div>
 
-              <a href="https://wa.me/XXXXXXXXXXX" data-social="whatsapp" target="_blank" rel="noopener noreferrer"
+              <a href="https://wa.me/919961029509" data-social="whatsapp" target="_blank" rel="noopener noreferrer"
                  class="btn-sk btn-sk--brass contact-panel__cta">
                 Chat on WhatsApp <i class="bi bi-whatsapp" aria-hidden="true"></i>
               </a>
@@ -1019,7 +1018,7 @@
                 <p id="successMessage">
                   Thank you for contacting SKY TOP. Our team will get back to you using the details you provided.
                 </p>
-                <a href="https://wa.me/XXXXXXXXXXX" data-social="whatsapp" target="_blank" rel="noopener noreferrer"
+                <a href="https://wa.me/919961029509" data-social="whatsapp" target="_blank" rel="noopener noreferrer"
                    class="btn-sk btn-sk--brass">
                   Continue on WhatsApp <i class="bi bi-whatsapp" aria-hidden="true"></i>
                 </a>
@@ -1043,14 +1042,14 @@
           <p class="eyebrow">Stay Connected</p>
           <h2 class="section-title">Connect With <em>SKY TOP</em></h2>
           <p class="section-intro">
-            Follow SKY TOP and stay connected with our latest stitching and fashion updates.
+            Reach SKY TOP on WhatsApp, by phone, or visit us in South Chalakudi.
           </p>
         </div>
 
         <div class="row g-4 justify-content-center">
 
           <div class="col-md-4" data-reveal>
-            <a class="social-card social-card--whatsapp" href="https://wa.me/XXXXXXXXXXX" data-social="whatsapp"
+            <a class="social-card social-card--whatsapp" href="https://wa.me/919961029509" data-social="whatsapp"
                target="_blank" rel="noopener noreferrer">
               <span class="social-card__icon"><i class="bi bi-whatsapp" aria-hidden="true"></i></span>
               <span class="social-card__text">
@@ -1062,24 +1061,23 @@
           </div>
 
           <div class="col-md-4" data-reveal style="--reveal-delay: .07s">
-            <a class="social-card social-card--facebook" href="#" data-social="facebook"
-               target="_blank" rel="noopener noreferrer">
-              <span class="social-card__icon"><i class="bi bi-facebook" aria-hidden="true"></i></span>
+            <a class="social-card" href="tel:+919961029509" aria-label="Call SKY TOP at +91 99610 29509">
+              <span class="social-card__icon"><i class="bi bi-telephone" aria-hidden="true"></i></span>
               <span class="social-card__text">
-                <strong>Facebook</strong>
-                <small>Follow us</small>
+                <strong>Call Us</strong>
+                <small>+91 99610 29509</small>
               </span>
               <i class="bi bi-arrow-up-right social-card__arrow" aria-hidden="true"></i>
             </a>
           </div>
 
           <div class="col-md-4" data-reveal style="--reveal-delay: .14s">
-            <a class="social-card social-card--instagram" href="#" data-social="instagram"
-               target="_blank" rel="noopener noreferrer">
-              <span class="social-card__icon"><i class="bi bi-instagram" aria-hidden="true"></i></span>
+            <a class="social-card" href="https://www.google.com/maps/search/?api=1&amp;query=South+Chalakudi+Church+Road+Opposite+Chitalappilly+Opticals"
+               target="_blank" rel="noopener noreferrer" aria-label="Open SKY TOP address in Google Maps">
+              <span class="social-card__icon"><i class="bi bi-geo-alt" aria-hidden="true"></i></span>
               <span class="social-card__text">
-                <strong>Instagram</strong>
-                <small>Follow us</small>
+                <strong>Visit Us</strong>
+                <small>South Chalakudi, Church Road</small>
               </span>
               <i class="bi bi-arrow-up-right social-card__arrow" aria-hidden="true"></i>
             </a>
@@ -1102,28 +1100,17 @@
 
         <div class="col-lg-4 col-xl-4">
           <a class="brand brand--footer" href="#home" aria-label="SKY TOP — Fashion Stitching Center, back to top">
-            <span class="brand__mark" aria-hidden="true"><span></span><span></span><span></span></span>
-            <span class="brand__text">
-              <span class="brand__name">SKY TOP</span>
-              <span class="brand__tagline">Fashion Stitching Center</span>
-            </span>
+            <img class="brand__logo" src="images/skytop-logo-small.png" width="320" height="302"
+                 alt="" loading="lazy">
           </a>
           <p class="footer-about">
             Professional fashion stitching for Ladies &amp; Gents. Precision workmanship, quality finishing
             and complete garment production — from single custom pieces to bulk orders.
           </p>
           <div class="footer-socials" aria-label="SKY TOP social media">
-            <a href="https://wa.me/XXXXXXXXXXX" data-social="whatsapp" target="_blank" rel="noopener noreferrer"
+            <a href="https://wa.me/919961029509" data-social="whatsapp" target="_blank" rel="noopener noreferrer"
                aria-label="Chat with SKY TOP on WhatsApp" title="WhatsApp">
               <i class="bi bi-whatsapp" aria-hidden="true"></i>
-            </a>
-            <a href="#" data-social="facebook" target="_blank" rel="noopener noreferrer"
-               aria-label="SKY TOP on Facebook" title="Facebook">
-              <i class="bi bi-facebook" aria-hidden="true"></i>
-            </a>
-            <a href="#" data-social="instagram" target="_blank" rel="noopener noreferrer"
-               aria-label="SKY TOP on Instagram" title="Instagram">
-              <i class="bi bi-instagram" aria-hidden="true"></i>
             </a>
           </div>
         </div>
@@ -1154,29 +1141,22 @@
         </div>
 
         <div class="col-md-4 col-lg-3 col-xl-3">
-          <h3 class="footer-title">Social Media</h3>
+          <h3 class="footer-title">Get in Touch</h3>
           <ul class="footer-social-list">
             <li>
-              <a href="https://wa.me/XXXXXXXXXXX" data-social="whatsapp" target="_blank" rel="noopener noreferrer">
+              <a href="https://wa.me/919961029509" data-social="whatsapp" target="_blank" rel="noopener noreferrer">
                 <i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp
               </a>
             </li>
             <li>
-              <a href="#" data-social="facebook" target="_blank" rel="noopener noreferrer">
-                <i class="bi bi-facebook" aria-hidden="true"></i> Facebook
-              </a>
-            </li>
-            <li>
-              <a href="#" data-social="instagram" target="_blank" rel="noopener noreferrer">
-                <i class="bi bi-instagram" aria-hidden="true"></i> Instagram
+              <a href="tel:+919961029509">
+                <i class="bi bi-telephone" aria-hidden="true"></i> +91 99610 29509
               </a>
             </li>
           </ul>
 
           <div class="footer-contact-mini">
-            <p class="placeholder-text">[ADD ADDRESS]</p>
-            <p class="placeholder-text">[ADD PHONE NUMBER]</p>
-            <p class="placeholder-text">[ADD EMAIL ADDRESS]</p>
+            <p>South Chalakudi, Church Road,<br>Opposite Chitalappilly Opticals</p>
           </div>
         </div>
 
@@ -1196,7 +1176,7 @@
        FLOATING WHATSAPP BUTTON
   =========================================================== -->
   <div class="whatsapp-float">
-    <a href="https://wa.me/XXXXXXXXXXX" data-social="whatsapp" target="_blank" rel="noopener noreferrer"
+    <a href="https://wa.me/919961029509" data-social="whatsapp" target="_blank" rel="noopener noreferrer"
        class="whatsapp-float__btn" aria-label="Chat with SKY TOP on WhatsApp">
       <i class="bi bi-whatsapp" aria-hidden="true"></i>
     </a>
@@ -1243,12 +1223,12 @@
 
   <!--
     Image credits & notes
-    - The factory / production floor image was supplied by SKY TOP (skytop.jpg).
+    - The SKY TOP logo and factory / production floor image were supplied by SKY TOP.
     - Supporting photography is from Pexels and is free to use. Replace these
       images with actual SKY TOP photography before going live.
     - The contact form is front-end only. Connect it to a form handler
       (or email service) to receive real submissions.
-    - Social links are configured in js/script.js (SOCIAL_LINKS object).
+    - The WhatsApp link is configured in js/script.js (SOCIAL_LINKS object).
   -->
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
