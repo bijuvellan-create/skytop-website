@@ -1,9 +1,8 @@
 /* ==========================================================================
-   SKY TOP — Fashion Stitching Center
+   SKY TOP — Fashion Designing & Stitching Centre
    Main JavaScript
    --------------------------------------------------------------------------
-   Contents
-   01. Social media configuration
+   01. WhatsApp link configuration
    02. Small helpers
    03. Header state & active navigation
    04. Mobile navigation behaviour
@@ -17,12 +16,7 @@
   "use strict";
 
   /* ========================================================================
-     01. CONTACT LINK CONFIGURATION
-     ------------------------------------------------------------------------
-     WhatsApp uses country code + number, without +, spaces or dashes.
-     Update this value if the SKY TOP number changes; every WhatsApp link
-     on the page (navbar, contact, footer, floating button, etc.) updates
-     automatically.
+     01. WHATSAPP LINK CONFIGURATION
   ========================================================================= */
   var SOCIAL_LINKS = {
     whatsapp: "https://wa.me/919961029509"
@@ -32,17 +26,18 @@
     var platform = link.getAttribute("data-social");
     var url = SOCIAL_LINKS[platform];
 
+    if (!link.getAttribute("href") || link.getAttribute("href").indexOf("wa.me") !== -1) {
+      // keep pre-set WhatsApp URLs (some have prefilled text)
+    }
     link.setAttribute("target", "_blank");
     link.setAttribute("rel", "noopener noreferrer");
 
-    if (url) {
+    if (url && (!link.getAttribute("href") || link.getAttribute("href") === "#")) {
       link.href = url;
-    } else {
+    } else if (!url) {
       link.setAttribute("aria-disabled", "true");
-      link.setAttribute("title", "SKY TOP on " + platform.charAt(0).toUpperCase() + platform.slice(1) + " (link to be added)");
       link.addEventListener("click", function (event) {
         event.preventDefault();
-        console.info("SKY TOP: add the official " + platform + " URL in js/script.js.");
       });
     }
   });
@@ -103,7 +98,6 @@
       }
     });
 
-    // Always highlight Contact when the visitor reaches the bottom of the page.
     var nearBottom =
       window.innerHeight + window.scrollY >=
       document.documentElement.scrollHeight - 8;
@@ -155,7 +149,6 @@
       if (pendingTarget) {
         var target = pendingTarget;
         pendingTarget = null;
-        // Wait for the menu (and page scroll lock) to be fully released.
         requestAnimationFrame(function () {
           scrollToElement(target);
         });
@@ -163,7 +156,6 @@
     });
   }
 
-  // Close the menu after choosing a link, then scroll to the destination.
   document.querySelectorAll('a[href^="#"]').forEach(function (link) {
     link.addEventListener("click", function (event) {
       var href = link.getAttribute("href");
@@ -180,14 +172,12 @@
     });
   });
 
-  // Escape closes the menu.
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape" && navCollapseElement && navCollapseElement.classList.contains("show")) {
       closeMobileNavigation();
     }
   });
 
-  // Clicking outside the header closes the open menu.
   document.addEventListener("click", function (event) {
     if (!isMobileNavigation() || !navCollapseElement || !navCollapseElement.classList.contains("show")) {
       return;
@@ -197,7 +187,6 @@
     }
   });
 
-  // Close the menu if the window is resized to desktop width.
   window.addEventListener(
     "resize",
     debounce(function () {
@@ -283,7 +272,7 @@
 
     var thumbnail = item.querySelector("img");
     var title = item.getAttribute("data-title") || "SKY TOP";
-    var category = item.getAttribute("data-category-label") || "Gallery";
+    var category = item.getAttribute("data-category-label") || "ഗാലറി";
 
     lightboxImage.src = thumbnail ? thumbnail.currentSrc || thumbnail.src : "";
     lightboxImage.alt = thumbnail ? thumbnail.alt : title;
@@ -341,7 +330,6 @@
 
         if (shouldShow) {
           visibleGalleryItems.push(item);
-          // Restart the small fade-in animation.
           void item.offsetWidth;
           item.classList.add("is-shown");
         }
@@ -377,9 +365,6 @@
 
   /* ========================================================================
      08. CONTACT FORM VALIDATION & SUCCESS MESSAGE
-     ------------------------------------------------------------------------
-     This is front-end validation only. Connect the form to a real form
-     handler or email service to receive the submissions.
   ========================================================================= */
   var contactForm = document.getElementById("contactForm");
   var formSuccess = document.getElementById("formSuccess");
@@ -390,70 +375,55 @@
 
   var nameInput = document.getElementById("name");
   var phoneInput = document.getElementById("phone");
-  var emailInput = document.getElementById("email");
   var serviceInput = document.getElementById("service");
   var messageInput = document.getElementById("message");
 
-  var formFields = [];
-
   function validName(value) {
     var trimmed = value.trim();
-    if (!trimmed) return "Please enter your name.";
-    if (!/^[A-Za-z\u00C0-\u024F\s.'-]{2,60}$/.test(trimmed)) {
-      return "Please use letters only (2–60 characters).";
+    if (!trimmed) return "ദയവായി നിങ്ങളുടെ പേര് നൽകുക.";
+    if (trimmed.length < 2 || trimmed.length > 60) {
+      return "പേര് 2 മുതൽ 60 അക്ഷരങ്ങൾ വരെ ആയിരിക്കണം.";
     }
     return "";
   }
 
   function validPhone(value) {
     var trimmed = value.trim();
-    if (!trimmed) return "Please enter your phone number.";
+    if (!trimmed) return "ദയവായി ഫോൺ നമ്പർ നൽകുക.";
     if (!/^[+\d\s().-]+$/.test(trimmed)) {
-      return "Please enter a valid phone number.";
+      return "ശരിയായ ഫോൺ നമ്പർ നൽകുക.";
     }
     var digits = trimmed.replace(/\D/g, "");
     if (digits.length < 7 || digits.length > 15) {
-      return "A phone number should have 7–15 digits.";
-    }
-    return "";
-  }
-
-  function validEmail(value) {
-    var trimmed = value.trim();
-    if (!trimmed) return "Please enter your email address.";
-    if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(trimmed)) {
-      return "Please enter a valid email address.";
+      return "ഫോൺ നമ്പറിൽ 7 മുതൽ 15 അക്കങ്ങൾ വരെ ഉണ്ടായിരിക്കണം.";
     }
     return "";
   }
 
   function validService(value) {
-    return value ? "" : "Please select the service you need.";
+    return value ? "" : "ദയവായി ആവശ്യമായ സേവനം തിരഞ്ഞെടുക്കുക.";
   }
 
   function validMessage(value) {
     if (value.trim().length < 10) {
-      return "Please add a few details (at least 10 characters).";
+      return "ദയവായി കുറച്ച് വിശദാംശങ്ങൾ എഴുതുക (കുറഞ്ഞത് 10 അക്ഷരം).";
     }
     return "";
   }
 
   if (contactForm) {
-    formFields = [
+    var formFields = [
       { input: nameInput, error: document.getElementById("nameError"), validate: validName },
       { input: phoneInput, error: document.getElementById("phoneError"), validate: validPhone },
-      { input: emailInput, error: document.getElementById("emailError"), validate: validEmail },
       { input: serviceInput, error: document.getElementById("serviceError"), validate: validService },
       { input: messageInput, error: document.getElementById("messageError"), validate: validMessage }
-    ];
+    ].filter(function (f) { return f.input && f.error; });
 
     var setFieldState = function (field, errorMessage) {
       var hasError = Boolean(errorMessage);
       field.input.classList.toggle("is-invalid", hasError);
       field.input.setAttribute("aria-invalid", hasError ? "true" : "false");
-      if (field.error) {
-        field.error.textContent = errorMessage;
-      }
+      field.error.textContent = errorMessage;
     };
 
     var validateField = function (field) {
@@ -466,7 +436,6 @@
       setFieldState(field, "");
     };
 
-    // Live re-validation after a field has been flagged.
     formFields.forEach(function (field) {
       var eventName = field.input.tagName === "SELECT" ? "change" : "input";
       field.input.addEventListener(eventName, function () {
@@ -507,11 +476,9 @@
         return;
       }
 
-      // Show the professional success message.
       var firstName = nameInput.value.trim().split(/\s+/)[0];
       successMessage.textContent =
-        "Thank you, " + firstName + ". Your stitching request has been received. " +
-        "Our team will contact you using the details you provided.";
+        "നന്ദി, " + firstName + ". നിങ്ങളുടെ സ്റ്റിച്ചിംഗ് എൻക്വയറി ലഭിച്ചു. നിങ്ങൾ നൽകിയ നമ്പരിലേക്ക് ഞങ്ങൾ ഉടൻ ബന്ധപ്പെടും.";
 
       contactForm.hidden = true;
       if (formHead) formHead.hidden = true;
@@ -553,7 +520,7 @@
 
     var whatsappButton = document.querySelector(".whatsapp-float__btn");
     if (whatsappButton) {
-      whatsappButton.setAttribute("aria-label", "Chat with SKY TOP on WhatsApp");
+      whatsappButton.setAttribute("aria-label", "SKY TOP-നോട് WhatsApp-ൽ ചാറ്റ് ചെയ്യുക");
     }
   }
 
