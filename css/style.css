@@ -3315,6 +3315,11 @@ body {
   filter: saturate(0.2) brightness(0.88) sepia(0.08);
   transition: transform 0.9s var(--ease), filter 0.9s ease;
 }
+.mirror-visual__main img {
+  object-position: center 18%;
+  filter: saturate(0.72) brightness(0.92);
+}
+.mirror-visual__main:hover img { transform: scale(1.02); filter: saturate(0.88) brightness(0.96); }
 .mirror-visual__main:hover img { transform: scale(1.02); filter: saturate(0.42) brightness(0.92) sepia(0.05); }
 .mirror-visual__overlay {
   position: absolute;
